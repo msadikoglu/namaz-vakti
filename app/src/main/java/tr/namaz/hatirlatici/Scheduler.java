@@ -97,6 +97,37 @@ public final class Scheduler {
         return best;
     }
 
+    /**
+     * Alarmı "çalar saat" önceliğiyle kurar (Doze ve üretici pil tasarrufu bu tür alarmları en son durdurur).
+     * Tam zamanlı alarm izni yoksa yaklaşık alarma düşer. Dönüş: tam zamanlı kurulduysa true.
+     */
+    static boolean setAlarm(Context c, long time, PendingIntent pi) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+        try {
+            if (exact) {
+                PendingIntent show = PendingIntent.getActivity(c, 3, new Intent(c, MainActivity.class),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                am.setAlarmClock(new AlarmManager.AlarmClockInfo(time, show), pi);
+                return true;
+            }
+        } catch (SecurityException ignored) {
+            // izin bu arada geri alınmış olabilir
+        }
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pi);
+        return false;
+    }
+
+    /** 1 dakika sonrası için test hatırlatması kurar (gerçek hatırlatmalarla aynı yoldan geçer). */
+    public static void scheduleTest(Context c) {
+        long t = System.currentTimeMillis() + 60_000L;
+        Intent i = new Intent(c, AlarmReceiver.class).setAction(AlarmReceiver.ACTION_TEST)
+                .putExtra("time", t);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 7, i,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        setAlarm(c, t, pi);
+    }
+
     public static void scheduleFromNow(Context c) {
         scheduleNext(c, System.currentTimeMillis());
     }
@@ -115,12 +146,7 @@ public final class Scheduler {
         PendingIntent pi = PendingIntent.getBroadcast(c, 0, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
-        if (exact) {
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, e.time, pi);
-        } else {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, e.time, pi);
-        }
+        boolean exact = setAlarm(c, e.time, pi);
 
         String day = new SimpleDateFormat("d MMM", new Locale("tr")).format(new Date(e.time));
         Prefs.setNextInfo(c, "Sonraki hatırlatma: " + day + " " + hm(e.time) + " — " + e.title

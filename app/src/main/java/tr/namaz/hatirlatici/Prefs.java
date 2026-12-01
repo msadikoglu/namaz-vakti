@@ -41,4 +41,8 @@ public final class Prefs {
     // Arayüzde gösterilecek "sonraki hatırlatma" bilgisi
     public static String nextInfo(Context c) { return sp(c).getString("next", ""); }
     public static void setNextInfo(Context c, String s) { sp(c).edit().putString("next", s).apply(); }
+
+    // Son çalışan hatırlatma (sorun tespiti için)
+    public static String lastFired(Context c) { return sp(c).getString("last", "Son çalışan: henüz yok"); }
+    public static void setLastFired(Context c, String s) { sp(c).edit().putString("last", s).apply(); }
 }

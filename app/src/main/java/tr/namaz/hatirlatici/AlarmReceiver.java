@@ -8,9 +8,16 @@ import android.os.Build;
 /** Alarm çaldığında bildirimi / sabah ezanını başlatır ve sıradaki alarmı kurar. */
 public class AlarmReceiver extends BroadcastReceiver {
     public static final String ACTION_FIRE = "tr.namaz.hatirlatici.FIRE";
+    public static final String ACTION_TEST = "tr.namaz.hatirlatici.TEST";
 
     @Override
     public void onReceive(Context c, Intent i) {
+        if (ACTION_TEST.equals(i.getAction())) {
+            Notifier.show(c, 90, "Test hatırlatması geldi ✅",
+                    "Arka plandaki hatırlatmalar bu telefonda çalışıyor.");
+            Prefs.setLastFired(c, "Son çalışan: " + Scheduler.hm(System.currentTimeMillis()) + " — test hatırlatması");
+            return;
+        }
         if (!ACTION_FIRE.equals(i.getAction())) return;
 
         long time = i.getLongExtra("time", 0);
@@ -21,6 +28,11 @@ public class AlarmReceiver extends BroadcastReceiver {
 
         // Telefon kapalıyken kaçırılan eski hatırlatmaları gösterme
         boolean fresh = System.currentTimeMillis() - time < 10 * 60 * 1000L;
+
+        if (title != null) {
+            Prefs.setLastFired(c, "Son çalışan: " + Scheduler.hm(System.currentTimeMillis()) + " — " + title
+                    + (fresh ? "" : " (gecikti, gösterilmedi)"));
+        }
 
         if (fresh && title != null) {
             boolean ezan = type == Scheduler.TYPE_START && prayer == 0 && Prefs.fajrEzan(c);

@@ -274,6 +274,13 @@ public class MainActivity extends Activity {
             }
         });
 
+        button(perm, "🔔 Hatırlatmaları test et", v -> {
+            Notifier.show(this, 91, "Bildirim testi", "Bu bildirimi görüyorsan bildirim izni tamam. "
+                    + "1 dakika sonra ikinci bir test hatırlatması gelecek; uygulamayı kapatıp bekleyebilirsin.");
+            Scheduler.scheduleTest(this);
+            Toast.makeText(this, "1 dakika sonra test hatırlatması gelecek", Toast.LENGTH_LONG).show();
+        });
+
         TextView foot = text("Vakitler Diyanet İşleri Başkanlığı yöntemiyle telefonda hesaplanır "
                 + "(internet gerekmez). Diyanet takvimiyle ±1 dk fark olabilir.", 12, GREY, false);
         foot.setPadding(dp(4), dp(14), dp(4), 0);
@@ -285,7 +292,7 @@ public class MainActivity extends Activity {
 
     private void refreshAll() {
         refreshTimes();
-        nextInfo.setText(Prefs.nextInfo(this));
+        nextInfo.setText(Prefs.nextInfo(this) + "\n" + Prefs.lastFired(this));
         String name = Prefs.ezanName(this);
         ezanLabel.setText(name == null ? "Seçili ses: telefonun varsayılan alarm sesi" : "Seçili ses: " + name);
         refreshPermissions();
