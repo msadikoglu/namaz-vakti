@@ -26,7 +26,7 @@ public final class Prefs {
     public static boolean notifyStart(Context c) { return sp(c).getBoolean("start", true); }
     public static boolean warn30(Context c) { return sp(c).getBoolean("w30", true); }
     public static boolean warn15(Context c) { return sp(c).getBoolean("w15", true); }
-    public static boolean fajrEzan(Context c) { return sp(c).getBoolean("ezan", true); }
+    public static boolean fajrEzan(Context c) { return sp(c).getBoolean("ezan", false); }
 
     public static void setBool(Context c, String key, boolean v) { sp(c).edit().putBoolean(key, v).apply(); }
 

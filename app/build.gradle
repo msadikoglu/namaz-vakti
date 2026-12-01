@@ -10,12 +10,25 @@ android {
         applicationId 'tr.namaz.hatirlatici'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
+    }
+
+    signingConfigs {
+        sabit {
+            storeFile file('imza.keystore')
+            storePassword 'android'
+            keyAlias 'namaz'
+            keyPassword 'android'
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.sabit
+        }
         release {
+            signingConfig signingConfigs.sabit
             minifyEnabled false
         }
     }

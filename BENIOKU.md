@@ -13,7 +13,8 @@
   - İkindi → Akşamdan önce
   - Akşam → Yatsıdan önce
   - Yatsı → ertesi gün İmsaktan önce
-- **Sadece sabah namazında (İmsak vaktinde) ezan** okunur. Ezan sesi olarak telefonundaki bir ses dosyasını seçersin (mp3, m4a vb.). Seçmezsen telefonun alarm sesi 1 dk çalar. Ezan **alarm ses seviyesinde** çalar, sessiz modda da duyulur. Bildirimdeki "Ezanı durdur" ile susturulur.
+- Tüm hatırlatmalar **telefonun standart bildirim sesiyle** gelir.
+- İsteğe bağlı: ayarlardan açılırsa sabah vaktinde bildirim sesi yerine **ezan** okunur (telefondaki bir ses dosyası seçilir; alarm ses seviyesinde çalar). Varsayılan olarak kapalıdır.
 - Telefon yeniden başlasa, saat değişse de hatırlatmalar kendiliğinden yeniden kurulur.
 
 ## APK'yı elde etme

@@ -214,14 +214,14 @@ public class MainActivity extends Activity {
         check(rem, "Vakit girince bildir", Prefs.notifyStart(this), "start");
         check(rem, "Vakit çıkmadan 30 dk önce bildir", Prefs.warn30(this), "w30");
         check(rem, "Vakit çıkmadan 15 dk önce bildir", Prefs.warn15(this), "w15");
-        check(rem, "Sabah namazı vaktinde (İmsak) ezan oku", Prefs.fajrEzan(this), "ezan");
-        TextView hint = text("Vaktin çıkışı: Sabah → Güneş doğuşu, Öğle → İkindi, İkindi → Akşam, "
+        check(rem, "Sabah vaktinde bildirim sesi yerine ezan oku (isteğe bağlı)", Prefs.fajrEzan(this), "ezan");
+        TextView hint = text("Tüm hatırlatmalar telefonun standart bildirim sesiyle gelir.\nVaktin çıkışı: Sabah → Güneş doğuşu, Öğle → İkindi, İkindi → Akşam, "
                 + "Akşam → Yatsı, Yatsı → ertesi gün İmsak.", 13, GREY, false);
         hint.setPadding(0, dp(6), 0, 0);
         rem.addView(hint);
 
         // Ezan sesi
-        LinearLayout ez = card(root, "Sabah ezanı sesi");
+        LinearLayout ez = card(root, "Sabah ezanı sesi (sadece ezan seçeneği açıksa)");
         ezanLabel = text("", 14, Color.BLACK, false);
         ezanLabel.setPadding(0, 0, 0, dp(6));
         ez.addView(ezanLabel);
