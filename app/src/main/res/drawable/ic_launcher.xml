@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yeşil daire üzerinde hilal ve yıldız -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M24,2A22,22 0,1 1,23.99,2Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21,10A14,14 0,1 0,21,38A18,18 0,0 1,21,10Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,18L33.6,22.2L38,22.4L34.6,25.2L35.7,29.6L32,27.1L28.3,29.6L29.4,25.2L26,22.4L30.4,22.2Z" />
+</vector>
