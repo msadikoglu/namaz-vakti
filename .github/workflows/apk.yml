@@ -2,7 +2,11 @@ name: APK derle
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -20,8 +24,30 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/NamazVakti.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: namaz-vakti-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Releases bölümüne yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete son-surum -y --cleanup-tag || true
+          gh release create son-surum "$RUNNER_TEMP/NamazVakti.apk" \
+            --title "Namaz Vakti - son sürüm" \
+            --notes "NamazVakti.apk dosyasını telefona indirip açarak kurun."
+
+      - name: APK'yı apk-dosyasi dalına kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan apk-dosyasi
+          git rm -rfq .
+          git clean -fdxq
+          cp "$RUNNER_TEMP/NamazVakti.apk" NamazVakti.apk
+          git add NamazVakti.apk
+          git commit -qm "APK"
+          git push -f origin apk-dosyasi
